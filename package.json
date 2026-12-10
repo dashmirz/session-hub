@@ -1,0 +1,77 @@
+{
+  "name": "session-hub",
+  "productName": "Session Hub",
+  "version": "0.3.1",
+  "description": "Chat with the Claude Code and Codex sessions on this computer, without a terminal or VS Code",
+  "main": "dist-electron/main.js",
+  "author": "dashmirz",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "type-check": "tsc --noEmit",
+    "test": "node scripts/test-win.mjs",
+    "icon": "electron scripts/make-icon.cjs",
+    "installer": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "koffi": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "clsx": "^2.1.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.18.0",
+    "lucide-react": "^0.468.0",
+    "postcss": "^8.4.49",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^7.3.1",
+    "vite-plugin-electron": "^0.29.0",
+    "zustand": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.dashmirz.sessionhub",
+    "productName": "Session Hub",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "dist-electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Session Hub",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
