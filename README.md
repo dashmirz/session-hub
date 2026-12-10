@@ -3,6 +3,8 @@
 A Windows desktop app for chatting with the **Claude Code** and **Codex** sessions on your computer, without a
 terminal and without VS Code. Sessions are listed on the side, the conversation is in the middle.
 
+![The chat with a session, the session list on the right](docs/chat.png)
+
 Session Hub does not replace Claude Code or Codex and does not talk to any API itself. Every session is the normal
 `claude` or `codex` program, running in its own (usually hidden) console window with your own login. The app reads
 the session's history file and types your messages into that console. Because the session is the real program:
@@ -34,6 +36,12 @@ the session's history file and types your messages into that console. Because th
   gets a mark on its row, and a Windows notification if the app is not in front.
 - **Setup check:** tells you whether Claude Code and Codex are installed and signed in, and warns a few days before
   the Claude login ends. It reads facts only (a file exists, a date, a yes/no setting), never a token.
+
+| Search in a chat | New session |
+|---|---|
+| ![Search panel with two results](docs/search.png) | ![New session dialog](docs/new-session.png) |
+
+The pictures show invented demo sessions (`scripts/screenshots.cjs` makes them).
 
 ### "Sessions open with"
 

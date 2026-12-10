@@ -57,7 +57,7 @@ export default function ChatView() {
     <main className="relative flex-1 min-w-0 flex flex-col">
       {searching && session && <SearchPanel chatKey={session.key} who={session.tool === 'codex' ? 'Codex' : 'Claude'} onClose={() => setSearching(false)} />}
       <div className="h-12 shrink-0 flex items-center gap-3 px-5 border-b border-dark-line">
-        <div className="min-w-0">
+        <div className="min-w-[8rem] flex-1">
           <div className="flex items-center gap-2">
             <span className="text-sm font-semibold text-white truncate">{title}</span>
             {session && (
@@ -67,10 +67,10 @@ export default function ChatView() {
           <div className="flex items-center gap-1.5 text-xs text-gray-500"><Folder size={11} className="shrink-0" /><span className="truncate">{cwd}</span></div>
         </div>
         {session && (
-          <div className="ml-auto flex items-center gap-1 shrink-0">
-            <span className={`mr-2 text-xs flex items-center gap-1.5 ${run ? 'text-emerald-400' : 'text-gray-500'}`}>
-              <span className={`w-2 h-2 rounded-full ${run ? 'bg-emerald-500' : 'border border-gray-600'} ${working ? 'animate-pulse' : ''}`} />
-              {statusText(session)}
+          <div className="ml-auto flex items-center gap-1 min-w-0">
+            <span className={`mr-2 text-xs flex items-center gap-1.5 min-w-0 ${run ? 'text-emerald-400' : 'text-gray-500'}`}>
+              <span className={`w-2 h-2 shrink-0 rounded-full ${run ? 'bg-emerald-500' : 'border border-gray-600'} ${working ? 'animate-pulse' : ''}`} />
+              <span className="truncate">{statusText(session)}</span>
             </span>
             <button type="button" data-reopen={session.reopen ? 'on' : 'off'} onClick={() => void setReopen(session.key, !session.reopen)}
               title={session.reopen ? 'Ticked: the app opens this session again when it starts and finds it not running (for example after a restart). Click to untick.' : 'Tick to have the app open this session again after a restart of the computer'}
