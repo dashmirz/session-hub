@@ -1,10 +1,11 @@
 {
   "name": "session-hub",
   "productName": "Session Hub",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Chat with the Claude Code and Codex sessions on this computer, without a terminal or VS Code",
   "main": "dist-electron/main.js",
   "author": "dashmirz",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "vite",

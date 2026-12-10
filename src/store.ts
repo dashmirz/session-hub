@@ -167,8 +167,8 @@ export const useHub = create<State>((set, get) => {
     selected: null,
     search: '',
     filter: 'all',
-    // the launcher's defaults: all three on
-    options: { fullAccess: saved('fullAccess', true), remoteControl: saved('remoteControl', true), hidden: saved('hidden', true) },
+    // Full access is off until the person turns it on (it lets sessions run commands without asking); remembered after that
+    options: { fullAccess: saved('fullAccess', false), remoteControl: saved('remoteControl', true), hidden: saved('hidden', true) },
     chats: {},
     checked: [],
     newOpen: false,

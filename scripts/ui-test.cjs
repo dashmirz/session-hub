@@ -49,6 +49,9 @@ module.exports = async (win, app) => {
   const lastReply = (re) => `(${re}).test(window.__replies().slice(-1)[0] || '')`
 
   await waitFor('session list shown', `window.__rows().length > 3`)
+  // Full access is off by default; the test sessions need it (no permission questions in a hidden window)
+  await js(`[...document.querySelectorAll('aside [role=switch]')].filter((b) => b.innerText.trim() === 'Full access' && b.getAttribute('aria-checked') === 'false').forEach((b) => b.click()); true`)
+  await waitFor('Full access switched on for the test', `[...document.querySelectorAll('aside [role=switch]')].some((b) => b.innerText.trim() === 'Full access' && b.getAttribute('aria-checked') === 'true')`)
   console.log('titlebar:', await js(`document.querySelector('header').innerText.replace(/\\n/g, ' ')`), '| filters:', await js(`[...document.querySelectorAll('aside .rounded-full')].slice(0,3).map((b) => b.innerText).join(', ')`))
   await shot('1-start')
 
